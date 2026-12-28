@@ -165,6 +165,22 @@ footer a{color:#fff}
 .bar .t{flex:1;line-height:1.3;font-size:13px;color:var(--muted)}
 .bar .t b{display:block;font-size:15px;color:var(--ink)}
 .bar .pill{font-size:16px;padding:11px 22px}
+/* 過年禮盒預購 */
+.gpreview{background:#f6d860;color:#3b3000;text-align:center;font-size:14px;font-weight:700}
+.gpreview .col{padding-top:8px;padding-bottom:8px}
+.gentry{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--card);border:2px solid var(--red);border-radius:12px;padding:12px;color:var(--ink);text-decoration:none;margin-top:22px}
+.gentry img{width:96px;height:76px;object-fit:cover;border-radius:6px}
+.gentry b{display:block;font-family:var(--serif);font-size:19px;color:var(--red)}
+.gentry span{font-size:14px;color:var(--muted);line-height:1.5;display:block}
+.gentry em{font-style:normal;font-weight:700;color:var(--blue)}
+.ghero{display:grid;gap:8px}
+.ghero img{width:100%;height:auto;border-radius:8px}
+.ghero .ins{border-radius:6px}
+.gnote{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.gnote a{color:var(--blue);font-weight:700}
+.gclosed{background:var(--card);border:2px solid var(--red);border-radius:10px;padding:16px;text-align:center;font-weight:700;color:var(--red-deep)}
+.swap{margin:0;font-size:14px;text-align:center}
+.swap a{color:var(--blue);font-weight:700}
 @media (prefers-reduced-motion:no-preference){.stage{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style>
 
@@ -182,6 +198,8 @@ footer a{color:#fff}
     <p id="hero-sub">正式開放訂購</p>
   </div>
 </div>
+
+<div class="gpreview" id="gpreview" hidden><div class="col pad">預覽頁・尚未公開（出貨日期等黑貓公告年前行程後確認）</div></div>
 
 <div class="gbanner" id="gbanner" hidden><div class="col pad"><b id="gb-name"></b><span id="gb-text"></span></div></div>
 
@@ -215,6 +233,13 @@ footer a{color:#fff}
   </section>
 </div>
 
+<div class="col pad" id="gentry-wrap" hidden>
+  <a class="gentry" id="gentry" href="?p=gift">
+    <img src="gift-thumb.webp" alt="好釋成雙兩入禮盒">
+    <div><b>過年禮盒預購中</b><span>好釋成雙・一盒兩顆・含運</span><span data-g="from3"></span><span><em>看禮盒、預購 →</em></span></div>
+  </a>
+</div>
+
 <div class="order" id="order"><div class="col pad">
   <section>
     <div>
@@ -227,6 +252,7 @@ footer a{color:#fff}
 
     <!-- 步驟 1 -->
     <div class="stage" id="s1" style="display:grid;gap:12px">
+     <div id="fruit-list" style="display:grid;gap:12px">
       <p class="guide">自己吃還是送人？先看外皮，再選箱子。<a href="#abcmp">看 A、B 果差在哪 ↓</a></p>
       <div class="grade"><b>A 果</b><span>外觀漂亮，適合送禮</span></div>
       <div class="box">
@@ -262,6 +288,48 @@ footer a{color:#fff}
         <li><b>運　　費</b>　價格已含運費</li>
         <li><b>包　　裝</b>　使用公版外盒，款式可能隨庫存更換，依實際收到為準</li>
       </ul>
+     </div>
+
+     <div id="gift-list" hidden style="display:grid;gap:12px">
+      <div class="ghero">
+        <img src="gift-box.webp" alt="好釋成雙兩入禮盒正面：紅底、綠色鳳梨釋迦插畫、大原果園字樣" width="560" height="441">
+        <img class="ins" src="gift-insert.webp" alt="禮盒內隔板：一顆平安、一顆順心" width="560" height="178">
+        <p class="muted" style="margin:0">設計示意圖，實際盒子以實品為準。</p>
+      </div>
+      <p>一盒兩顆鳳梨釋迦，盒上寫「好釋成雙」，打開是「一顆平安、一顆順心」。過年回家、拜年送禮，手提就能帶走。</p>
+      <div class="grade"><b>好釋成雙禮盒</b><span>每盒 2 顆・手提盒・含運</span></div>
+      <div class="box">
+        <img src="gift-thumb.webp" alt="禮盒">
+        <div class="info"><div class="name">1 盒</div><div class="spec">共 2 顆</div><div class="price" id="g1-price"></div></div>
+        <div class="qty"><button type="button" id="g1-minus" aria-label="1 盒組減一">−</button><output id="g1-qty">0</output><button type="button" id="g1-plus" aria-label="1 盒組加一">＋</button></div>
+      </div>
+      <div class="box">
+        <img src="gift-thumb.webp" alt="禮盒">
+        <div class="info"><div class="name">2 盒</div><div class="spec" id="g2-spec"></div><div class="price" id="g2-price"></div></div>
+        <div class="qty"><button type="button" id="g2-minus" aria-label="2 盒組減一">−</button><output id="g2-qty">0</output><button type="button" id="g2-plus" aria-label="2 盒組加一">＋</button></div>
+      </div>
+      <div class="box">
+        <img src="gift-thumb.webp" alt="禮盒">
+        <div class="info"><div class="name">3 盒<span class="rec">最划算</span></div><div class="spec" id="g3-spec"></div><div class="price" id="g3-price"></div></div>
+        <div class="qty"><button type="button" id="g3-minus" aria-label="3 盒組減一">−</button><output id="g3-qty">0</output><button type="button" id="g3-plus" aria-label="3 盒組加一">＋</button></div>
+      </div>
+      <div class="box">
+        <img src="gift-thumb.webp" alt="禮盒">
+        <div class="info"><div class="name">6 盒</div><div class="spec" id="g6-spec"></div><div class="price" id="g6-price"></div></div>
+        <div class="qty"><button type="button" id="g6-minus" aria-label="6 盒組減一">−</button><output id="g6-qty">0</output><button type="button" id="g6-plus" aria-label="6 盒組加一">＋</button></div>
+      </div>
+      <p class="gnote">公司行號、團購 <span data-g="bulkMin" style="display:inline"></span> 盒以上寄同一個地址，請 <a href="https://lin.ee/qCMg8Ao" target="_blank" rel="noopener">LINE 洽詢</a>。<br>鹿野現場自取每盒 <span data-g="pickup" style="display:inline"></span>，也請先 LINE 預約。</p>
+      <ul class="ship">
+        <li><b>預購期間</b>　即日起到 <span data-g="end"></span>，限量 <span data-g="limit"></span> 盒，額滿提早截止<span id="g-left"></span></li>
+        <li><b>出貨時間</b>　<span data-g="ship"></span> 起依訂單順序出貨，預計<span data-g="arrive"></span>送達，無法指定到貨日</li>
+        <li><b>配送方式</b>　宅配到府，價格已含運費</li>
+        <li><b>收到之後</b>　剛收到果子還硬，常溫放 3–5 天變軟再吃；送人記得提醒對方</li>
+        <li><b>禮盒晚到</b>　萬一禮盒 <span data-g="late"></span> 還沒到貨，我們會先聯絡你，可以選擇改用一般紙箱出貨並退差價，或全額退款</li>
+      </ul>
+      <p class="swap"><a href="./">要買一般箱裝自己吃？回到箱裝訂購 →</a></p>
+     </div>
+     <div class="gclosed" id="gclosed" hidden></div>
+
       <div class="total"><span>合計</span><b id="total1">$0</b></div>
       <p class="muted" id="summary1">請先選擇箱數</p>
       <button class="btn" id="to2" type="button" disabled>下一步：填寫收件資料</button>
@@ -305,7 +373,7 @@ footer a{color:#fff}
     <div class="stage done" id="s4" hidden>
       <div class="mark">謝謝你</div>
       <p>訂單已收到，編號 <b id="oid"></b></p>
-      <p class="muted">確認信已寄到你的 Email（沒看到請找一下垃圾郵件）。<br>盛產採收中，平日每天出貨，寄出當天會再寄信通知你物流單號。</p>
+      <p class="muted">確認信已寄到你的 Email（沒看到請找一下垃圾郵件）。<br><span id="done-ship">盛產採收中，平日每天出貨</span>，寄出當天會再寄信通知你物流單號。</p>
       <p class="muted">請記下訂單編號，之後可以在頁面最下方查詢訂單狀態。</p>
       <button class="btn" type="button" id="again" style="margin-top:8px">繼續訂購</button>
       <p class="muted" style="margin:0">要寄到另一個地址、送給親友？再下一張就可以</p>
@@ -369,7 +437,7 @@ footer a{color:#fff}
 </div></footer>
 
 <div class="bar" id="bar"><div class="col">
-  <div class="t"><b id="bar-t">大箱 $800 起・小箱 $500 起</b>含運，平日每天出貨</div>
+  <div class="t"><b id="bar-t">大箱 $800 起・小箱 $500 起</b><span id="bar-s">含運，平日每天出貨</span></div>
   <a class="pill" href="#order" data-go>我要訂購</a>
 </div></div>
 
@@ -383,13 +451,31 @@ var SETTINGS = {
   BANK: { bank: '連線商業銀行 LINE Bank（824）', holder: '張世璋', account: '111-0016-57748', demo: false },
   // 團購專屬連結：網址後面加 ?g=代碼 才會出現團購價（例如 ...workers.dev/?g=dtsk）。
   // off = 每箱折多少元。Apps Script 的 CONFIG.GROUPS 也要有同一個代碼，金額才會以團購價記帳
-  GROUPS: { dtsk: { name: '達特聖克員工團購', off: 100 } }
+  GROUPS: { dtsk: { name: '達特聖克員工團購', off: 100 } },
+
+  // ===== 過年禮盒預購（網址加 ?p=gift 進禮盒頁）=====
+  // 黑貓公告年前行程後，只要改下面的日期；整頁文字會一起換。Apps Script 的 CONFIG.GIFT 也要改成一樣
+  GIFT: {
+    LIVE: false,            // false = 只有知道 ?p=gift 網址的人看得到（頂端會有黃色「預覽」條）；true = 正式公開，首頁出現禮盒入口
+    END: '2027-01-22',      // 收單截止日（當天 23:59 截止）
+    SHIP: '1/27',           // 開始出貨
+    ARRIVE: '除夕（2/5）前', // 預計送達
+    LATE: '1/28',           // 禮盒到這天還沒到貨，就聯絡客人改紙箱或退款
+    LIMIT: 600,             // 限量盒數
+    PRICE: { g1: 499, g2: 850, g3: 1168, g6: 2280 },   // 含運
+    LABEL: { g1: '好釋成雙禮盒 1 盒', g2: '好釋成雙禮盒 2 盒組', g3: '好釋成雙禮盒 3 盒組', g6: '好釋成雙禮盒 6 盒組' },
+    BOXES: { g1: 1, g2: 2, g3: 3, g6: 6 },
+    BULK_MIN: 12,           // 幾盒以上請 LINE 洽詢
+    PICKUP: 350             // 鹿野自取每盒
+  }
 };
 /* ================================ */
 (function(){
   var PRICE=SETTINGS.PRICE, LABEL=SETTINGS.LABEL, KEYS=['aBig','aSmall','bBig','bSmall'], q={aBig:0,aSmall:0,bBig:0,bSmall:0}, MAX=20, form={};
   var DEMO=!SETTINGS.SCRIPT_URL;
-  var GCODE=(location.search.match(/[?&]g=([\w-]+)/)||[])[1], GROUP=null;
+  var G=SETTINGS.GIFT, GIFT=/[?&]p=gift\b/.test(location.search), GCLOSED='';
+  if(GIFT){PRICE=G.PRICE;LABEL=G.LABEL;KEYS=['g1','g2','g3','g6'];q={g1:0,g2:0,g3:0,g6:0};MAX=10}
+  var GCODE=GIFT?'':(location.search.match(/[?&]g=([\w-]+)/)||[])[1], GROUP=null;
   GCODE=GCODE?GCODE.toLowerCase():'';
   if(GCODE&&SETTINGS.GROUPS&&SETTINGS.GROUPS[GCODE]){
     GROUP=SETTINGS.GROUPS[GCODE];
@@ -403,6 +489,45 @@ var SETTINGS = {
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function total(){return KEYS.reduce(function(s,k){return s+q[k]*PRICE[k]},0)}
   function items(){return KEYS.filter(function(k){return q[k]}).map(function(k){return LABEL[k]+' × '+q[k]}).join('、')}
+  function boxes(){return GIFT?KEYS.reduce(function(s,k){return s+q[k]*G.BOXES[k]},0):0}
+
+  // ===== 禮盒預購模式 =====
+  function giftEnd(){var d=G.END.split('-');return new Date(Date.UTC(+d[0],d[1]-1,+d[2],15,59,59))} // 台灣時間當天 23:59:59
+  function md(iso){var d=iso.split('-');return (+d[1])+'/'+(+d[2])}
+  var GTXT={end:md(G.END),ship:G.SHIP,arrive:G.ARRIVE,late:G.LATE,limit:G.LIMIT,bulkMin:G.BULK_MIN,pickup:fmt(G.PICKUP),from3:'1 盒 '+fmt(G.PRICE.g1)+' 起・3 盒 '+fmt(G.PRICE.g3)};
+  document.querySelectorAll('[data-g]').forEach(function(el){el.textContent=GTXT[el.dataset.g]});
+  if(G.LIVE&&!GIFT)$('gentry-wrap').hidden=false;
+  if(GIFT){
+    $('fruit-list').hidden=true;$('fruit-list').style.display='none';
+    $('gift-list').hidden=false;
+    ['g1','g2','g3','g6'].forEach(function(k){
+      $(k+'-price').innerHTML=fmt(G.PRICE[k])+'<small>含運</small>';
+      if(G.BOXES[k]>1)$(k+'-spec').textContent='共 '+G.BOXES[k]*2+' 顆・每盒約 '+fmt(Math.round(G.PRICE[k]/G.BOXES[k]));
+    });
+    document.title='好釋成雙過年禮盒預購｜芳連伯的鳳梨釋迦';
+    document.querySelector('.hero h1').innerHTML='好釋成雙<br>過年鳳梨釋迦禮盒';
+    $('hero-sub').textContent='預購到 '+GTXT.end+'・'+G.SHIP+' 起依序出貨';
+    $('bar-t').textContent='禮盒 1 盒 '+fmt(G.PRICE.g1)+' 起・3 盒 '+fmt(G.PRICE.g3);
+    $('bar-s').textContent='含運，'+G.SHIP+' 起出貨';
+    $('done-ship').textContent='禮盒預購 '+G.SHIP+' 起依訂單順序出貨';
+    document.querySelector('.steps span[data-s="1"]').textContent='1 選盒數';
+    if(!G.LIVE){
+      $('gpreview').hidden=false;
+      var m2=document.createElement('meta');m2.name='robots';m2.content='noindex,nofollow';document.head.appendChild(m2);
+    }
+    if(Date.now()>giftEnd().getTime())giftClose('禮盒預購已經截止了，謝謝大家。想訂一般箱裝請回到箱裝訂購。');
+    else if(!DEMO){
+      fetch(SETTINGS.SCRIPT_URL+'?action=gift').then(function(r){return r.json()}).then(function(res){
+        if(typeof res.remaining!=='number')return;            // 舊版 Apps Script 沒有這個功能，略過
+        if(res.closed||res.remaining<=0)giftClose('禮盒預購已經額滿了，謝謝大家的支持！');
+        else if(res.remaining<=100)$('g-left').textContent='（目前剩 '+res.remaining+' 盒）';
+      }).catch(function(){});
+    }
+  }
+  function giftClose(msg){
+    GCLOSED=msg;$('gclosed').textContent=msg;$('gclosed').hidden=false;
+    KEYS.forEach(function(k){q[k]=0});render();
+  }
 
   $('acct-bank').textContent=SETTINGS.BANK.bank;
   $('acct-holder').textContent='戶名：'+SETTINGS.BANK.holder;
@@ -418,10 +543,10 @@ var SETTINGS = {
   }
 
   function render(){
-    KEYS.forEach(function(k){$(k+'-qty').textContent=q[k];$(k+'-minus').disabled=q[k]===0;$(k+'-plus').disabled=q[k]>=MAX});
+    KEYS.forEach(function(k){$(k+'-qty').textContent=q[k];$(k+'-minus').disabled=q[k]===0;$(k+'-plus').disabled=q[k]>=MAX||!!GCLOSED});
     $('total1').textContent=fmt(total());
-    $('summary1').textContent=total()?items()+(GROUP?'，團購價':'')+'，已含運費':'請先選擇箱數';
-    $('to2').disabled=total()===0;
+    $('summary1').textContent=total()?items()+(GIFT?'（共 '+boxes()+' 盒）':'')+(GROUP?'，團購價':'')+'，已含運費':(GIFT?'請先選擇盒數':'請先選擇箱數');
+    $('to2').disabled=total()===0||!!GCLOSED;
   }
   KEYS.forEach(function(k){
     $(k+'-plus').onclick=function(){if(q[k]<MAX){q[k]++;render()}};
@@ -429,7 +554,7 @@ var SETTINGS = {
   });
   function show(n,noScroll){
     ['s1','s2','s3','s4'].forEach(function(id,i){var el=$(id);el.hidden=(i+1)!==n;el.style.display=(i+1)===n?(n===4?'':'grid'):'none'});
-    $('order-title').textContent=['選擇箱數','宅配收件資料','請匯款','訂單完成'][n-1];
+    $('order-title').textContent=[GIFT?'選擇禮盒盒數':'選擇箱數','宅配收件資料','請匯款','訂單完成'][n-1];
     document.querySelectorAll('.steps span').forEach(function(s){s.classList.toggle('on',+s.dataset.s<=Math.min(n,3))});
     if(!noScroll)$('order').scrollIntoView({behavior:'smooth',block:'start'});
   }
@@ -447,7 +572,7 @@ var SETTINGS = {
     else if(addr.length<6)msg='請填完整收件地址';
     $('err2').textContent=msg; if(msg)return;
     form={name:name,phone:phone,email:email,addr:addr,note:$('f-note').value.trim()};
-    var rows=[['品項',items()],['配送','宅配到府'],['收件人',name],['手機',phone],['訂購人 Email',email],['地址',addr]];
+    var rows=[['品項',items()],['配送',GIFT?'宅配到府・'+G.SHIP+' 起依序出貨':'宅配到府'],['收件人',name],['手機',phone],['訂購人 Email',email],['地址',addr]];
     if(form.note)rows.push(['備註',form.note]);
     if(GROUP)rows.unshift(['方案',GROUP.name+'（每箱折 $'+GROUP.off+'）']);
     var h=rows.map(function(r){return '<div class="row"><span>'+r[0]+'</span><span style="text-align:right;word-break:break-all">'+esc(r[1])+'</span></div>'}).join('');
@@ -468,10 +593,11 @@ var SETTINGS = {
     var l5=$('f-last5').value.trim();
     if(!/^\d{5}$/.test(l5)){$('err3').textContent=l5?'後五碼要填滿 5 位數字':'請先完成匯款，再填上匯款帳號後五碼才能送出';return}
     $('err3').textContent='';
-    var payload={aBig:q.aBig,aSmall:q.aSmall,bBig:q.bBig,bSmall:q.bSmall,last5:l5,name:form.name,phone:form.phone,email:form.email,addr:form.addr,note:form.note,group:GCODE};
+    var payload={last5:l5,name:form.name,phone:form.phone,email:form.email,addr:form.addr,note:form.note,group:GCODE,kind:GIFT?'gift':''};
+    KEYS.forEach(function(k){payload[k]=q[k]});
     if(DEMO){
       var d=new Date(),p=function(n){return ('0'+n).slice(-2)};
-      done('DY'+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.floor(1000+Math.random()*9000)+'（示範）');return;
+      done((GIFT?'GF':'DY')+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.floor(1000+Math.random()*9000)+'（示範）');return;
     }
     sending=true; var btn=$('submit3'); btn.disabled=true; btn.textContent='送出中，約需 10 秒，請稍候…';
     $('err3').style.color='var(--muted)'; $('err3').textContent='正在建立訂單並寄出確認信，請不要關閉頁面。';
